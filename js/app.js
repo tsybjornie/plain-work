@@ -226,7 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <p style="font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top:0; margin-bottom: 1.5rem; line-height: 1.5;">All kits are fully creditable towards your S$188 site assessment deposit.</p>
                 
                 <!-- Option 1: The Vibe Kit -->
-                <div class="kit-option" data-price="12" style="border: 1px solid rgba(201,180,138,0.4); border-radius: 4px; padding: 1rem; margin-bottom: 1rem; cursor: pointer; transition: 0.2s; background: rgba(201,180,138,0.05);">
+                <div class="kit-option" data-price="12" style="border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 1rem; margin-bottom: 1rem; cursor: pointer; transition: 0.2s;">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 0.5rem;">
                         <h3 style="margin:0; font-family:'DM Serif Display',serif; font-size:1.2rem;">The Vibe Kit</h3>
                         <span style="font-size:1rem; color:#c9b48a;">S$12.00</span>
@@ -236,7 +236,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
                 <!-- Option 2: The Designer's Deck -->
-                <div class="kit-option" data-price="19" style="border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 1rem; margin-bottom: 1rem; cursor: pointer; transition: 0.2s;">
+                <div class="kit-option" data-price="19" style="position: relative; border: 1px solid rgba(201,180,138,0.4); border-radius: 4px; padding: 1rem; margin-bottom: 1rem; cursor: pointer; transition: 0.2s; background: rgba(201,180,138,0.05);">
+                    <span style="position:absolute; top:-0.6rem; right:0.75rem; background:#c9b48a; color:#111; font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase; padding:0.15rem 0.5rem; border-radius:2px;">Studio Pick</span>
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 0.5rem;">
                         <h3 style="margin:0; font-family:'DM Serif Display',serif; font-size:1.2rem;">The Designer's Deck</h3>
                         <span style="font-size:1rem; color:#c9b48a;">S$19.00</span>
@@ -266,8 +267,9 @@ document.addEventListener("DOMContentLoaded", () => {
             <div style="padding: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); background:#0a0907;">
                 <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem;">
                     <strong style="font-size:1.1rem; font-family:'DM Serif Display',serif;">Total</strong>
-                    <strong id="pw-checkout-total" style="font-size:1.1rem;">S$12.00</strong>
+                    <strong id="pw-checkout-total" style="font-size:1.1rem;">S$19.00</strong>
                 </div>
+                <p style="font-size:0.7rem; color:rgba(201,180,138,0.8); margin:0 0 1rem; line-height:1.5;">Credited in full toward your S$188 site assessment deposit — the kit costs you nothing if you proceed.</p>
                 <button id="pw-checkout-btn" style="width:100%; background:#c9b48a; color:#111; border:none; padding:1rem; font-family:'Inter',sans-serif; font-size:0.9rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; border-radius:2px; transition: 0.2s;">
                     Checkout Securely
                 </button>
@@ -286,7 +288,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Logic for Kit Selection
     const kitOptions = document.querySelectorAll('.kit-option');
     const totalEl = document.getElementById('pw-checkout-total');
-    let selectedPrice = 12;
+    let selectedPrice = 19;
 
     kitOptions.forEach(option => {
         option.addEventListener('click', () => {
