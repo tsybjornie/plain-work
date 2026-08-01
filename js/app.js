@@ -273,7 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <button id="pw-checkout-btn" style="width:100%; background:#c9b48a; color:#111; border:none; padding:1rem; font-family:'Inter',sans-serif; font-size:0.9rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; border-radius:2px; transition: 0.2s;">
                     Checkout Securely
                 </button>
-                <p style="text-align:center; font-size:0.7rem; color:rgba(255,255,255,0.3); margin-top:1rem;">Powered by Stripe</p>
+                <p style="text-align:center; font-size:0.7rem; color:rgba(255,255,255,0.3); margin-top:1rem;">Secure checkout &middot; order confirmed personally on WhatsApp</p>
             </div>        </div>
     `;
     
@@ -328,39 +328,53 @@ document.addEventListener("DOMContentLoaded", () => {
         checkoutBtn.innerHTML = "Securely connecting...";
         checkoutBtn.style.opacity = "0.7";
         checkoutBtn.disabled = true;
-        
-        let kitType = 'vibe';
-        if (selectedPrice == 19) kitType = 'designer';
-        if (selectedPrice == 29) kitType = 'master';
+
+        let kitType = 'vibe', kitName = 'The Vibe Kit';
+        if (selectedPrice == 19) { kitType = 'designer'; kitName = "The Designer's Deck"; }
+        if (selectedPrice == 29) { kitType = 'master'; kitName = 'The Master Studio'; }
+
+        // WhatsApp order fallback — used whenever the payment server is unreachable
+        const whatsappOrder = () => {
+            const msg = [
+                'Hi Sons of the Land! I would like to order a sample kit:',
+                '',
+                `Kit: ${kitName} (S$${selectedPrice})`,
+                'I understand the kit price is fully credited toward the S$188 site assessment deposit.',
+                '',
+                'My delivery address:'
+            ].join('\n');
+            window.open('https://wa.me/6598004317?text=' + encodeURIComponent(msg), '_blank');
+            checkoutBtn.innerHTML = "Checkout Securely";
+            checkoutBtn.style.opacity = "1";
+            checkoutBtn.disabled = false;
+        };
 
         try {
-            // Send request to our KiloClaw Stripe Server
+            // Stripe checkout via backend; fall back to WhatsApp if it is down
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 6000);
             const response = await fetch('https://api.sonsoftheland.com/api/create-checkout-session', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     kit_type: kitType,
                     price: parseInt(selectedPrice)
-                })
+                }),
+                signal: controller.signal
             });
-            
+            clearTimeout(timer);
+
             const data = await response.json();
-            
+
             if (data.checkout_url) {
                 // Redirect user to the official Stripe Hosted Checkout Page
                 window.location.href = data.checkout_url;
             } else {
-                alert("Payment gateway error. Please contact us on WhatsApp.");
-                checkoutBtn.innerHTML = "Checkout Securely";
-                checkoutBtn.style.opacity = "1";
-                checkoutBtn.disabled = false;
+                whatsappOrder();
             }
         } catch (error) {
-            console.error("Stripe connection failed", error);
-            alert("Could not connect to payment gateway. Please ensure the backend is running.");
-            checkoutBtn.innerHTML = "Checkout Securely";
-            checkoutBtn.style.opacity = "1";
-            checkoutBtn.disabled = false;
+            console.error("Stripe connection failed, falling back to WhatsApp", error);
+            whatsappOrder();
         }
     });
 
