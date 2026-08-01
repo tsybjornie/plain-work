@@ -1,5 +1,5 @@
-/**
- * Plain Work — Main JavaScript
+﻿/**
+ * Sons of the Land â€” Main JavaScript
  * Includes: navigation, scroll reveal, micro-animations, video hero
  */
 
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initContactForm();
 });
 
-/* ── Navigation ── */
+/* â”€â”€ Navigation â”€â”€ */
 function initNavigation() {
     const header = document.querySelector('.site-header');
     const mobileBtn = document.querySelector('.mobile-menu-btn');
@@ -36,7 +36,7 @@ function initNavigation() {
         });
     });
 
-    // Nav pill — always visible, elevates on scroll
+    // Nav pill â€” always visible, elevates on scroll
     if (header) {
         window.addEventListener('scroll', () => {
             header.classList.toggle('scrolled', window.scrollY > 60);
@@ -44,7 +44,7 @@ function initNavigation() {
     }
 }
 
-/* ── Smooth scroll ── */
+/* â”€â”€ Smooth scroll â”€â”€ */
 function initScrollEffects() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -62,7 +62,7 @@ function initScrollEffects() {
     });
 }
 
-/* ── Scroll Reveal ──
+/* â”€â”€ Scroll Reveal â”€â”€
    Any element with class "reveal" fades + slides in when it enters viewport.
    Supports: reveal-up (default), reveal-left, reveal-right, reveal-fade
    Add delay with data-delay="200" (ms)
@@ -108,9 +108,9 @@ function initScrollReveal() {
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }
 
-/* ── Micro Animations ── */
+/* â”€â”€ Micro Animations â”€â”€ */
 function initMicroAnimations() {
-    // Spot counter — count up from 0 to N
+    // Spot counter â€” count up from 0 to N
     const spotsEl = document.querySelector('[data-spots-total]');
     if (spotsEl) {
         const total = parseInt(spotsEl.dataset.spotsTotal) || 10;
@@ -148,7 +148,7 @@ function initMicroAnimations() {
 
 }
 
-/* ── Video Hero ── */
+/* â”€â”€ Video Hero â”€â”€ */
 function initVideoHero() {
     const video = document.querySelector('.hero-video-el');
     if (!video) return;
@@ -161,7 +161,7 @@ function initVideoHero() {
     });
 }
 
-/* ── FAQ Accordion ── */
+/* â”€â”€ FAQ Accordion â”€â”€ */
 function initFAQ() {
     document.querySelectorAll('.faq-item').forEach(item => {
         const question = item.querySelector('h3');
@@ -173,7 +173,7 @@ function initFAQ() {
     });
 }
 
-/* ── Contact Form → WhatsApp ── */
+/* â”€â”€ Contact Form â†’ WhatsApp â”€â”€ */
 function initContactForm() {
     const form = document.getElementById('contact-form');
     if (!form) return;
@@ -197,7 +197,7 @@ function initContactForm() {
         }[system] || 'Not specified';
 
         const text = [
-            `Hi Plain Work! I'd like to enquire about a surface project.`,
+            `Hi Sons of the Land! I'd like to enquire about a surface project.`,
             ``,
             `Name: ${name}`,
             `Email: ${email}`,
@@ -218,7 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div id="pw-checkout-drawer" style="position:fixed; top:0; right:-450px; width:100%; max-width:450px; height:100%; background:#111110; z-index:9999; transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); display:flex; flex-direction:column; box-shadow:-5px 0 15px rgba(0,0,0,0.5); color:#f0ece6; font-family:'Inter', sans-serif;">
             <div style="padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; align-items:center;">
-                <h2 style="font-family:'DM Serif Display',serif; font-size:1.5rem; margin:0;">Select Your Kit</h2>
+                <h2 style="font-family:'Fraunces',serif; font-size:1.5rem; margin:0;">Select Your Kit</h2>
                 <button id="pw-checkout-close" style="background:none; border:none; color:#f0ece6; font-size:1.5rem; cursor:pointer;">&times;</button>
             </div>
             
@@ -226,9 +226,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 <p style="font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top:0; margin-bottom: 1.5rem; line-height: 1.5;">All kits are fully creditable towards your S$188 site assessment deposit.</p>
                 
                 <!-- Option 1: The Vibe Kit -->
-                <div class="kit-option" data-price="12" style="border: 1px solid rgba(201,180,138,0.4); border-radius: 4px; padding: 1rem; margin-bottom: 1rem; cursor: pointer; transition: 0.2s; background: rgba(201,180,138,0.05);">
+                <div class="kit-option" data-price="12" style="border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 1rem; margin-bottom: 1rem; cursor: pointer; transition: 0.2s;">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 0.5rem;">
-                        <h3 style="margin:0; font-family:'DM Serif Display',serif; font-size:1.2rem;">The Vibe Kit</h3>
+                        <h3 style="margin:0; font-family:'Fraunces',serif; font-size:1.2rem;">The Vibe Kit</h3>
                         <span style="font-size:1rem; color:#c9b48a;">S$12.00</span>
                     </div>
                     <p style="margin:0 0 0.5rem 0; font-size:0.8rem; color:rgba(255,255,255,0.5);">"I know my color family."</p>
@@ -236,23 +236,24 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
                 <!-- Option 2: The Designer's Deck -->
-                <div class="kit-option" data-price="19" style="border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 1rem; margin-bottom: 1rem; cursor: pointer; transition: 0.2s;">
+                <div class="kit-option" data-price="19" style="position: relative; border: 1px solid rgba(201,180,138,0.4); border-radius: 4px; padding: 1rem; margin-bottom: 1rem; cursor: pointer; transition: 0.2s; background: rgba(201,180,138,0.05);">
+                    <span style="position:absolute; top:-0.6rem; right:0.75rem; background:#c9b48a; color:#111; font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase; padding:0.15rem 0.5rem; border-radius:2px;">Studio Pick</span>
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 0.5rem;">
-                        <h3 style="margin:0; font-family:'DM Serif Display',serif; font-size:1.2rem;">The Designer's Deck</h3>
+                        <h3 style="margin:0; font-family:'Fraunces',serif; font-size:1.2rem;">The Designer's Deck</h3>
                         <span style="font-size:1rem; color:#c9b48a;">S$19.00</span>
                     </div>
                     <p style="margin:0 0 0.5rem 0; font-size:0.8rem; color:rgba(255,255,255,0.5);">"I don't know what I want."</p>
-                    <p style="margin:0; font-size:0.75rem; color:rgba(255,255,255,0.4);">12 Bestsellers — The "Safe" architectural hits.</p>
+                    <p style="margin:0; font-size:0.75rem; color:rgba(255,255,255,0.4);">12 Bestsellers â€” The "Safe" architectural hits.</p>
                 </div>
 
                 <!-- Option 3: The Master Studio -->
                 <div class="kit-option" data-price="29" style="border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 1rem; margin-bottom: 1rem; cursor: pointer; transition: 0.2s;">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 0.5rem;">
-                        <h3 style="margin:0; font-family:'DM Serif Display',serif; font-size:1.2rem;">The Master Studio</h3>
+                        <h3 style="margin:0; font-family:'Fraunces',serif; font-size:1.2rem;">The Master Studio</h3>
                         <span style="font-size:1rem; color:#c9b48a;">S$29.00</span>
                     </div>
                     <p style="margin:0 0 0.5rem 0; font-size:0.8rem; color:rgba(255,255,255,0.5);">"I want the whole library."</p>
-                    <p style="margin:0; font-size:0.75rem; color:rgba(255,255,255,0.4);">38 Tones — The full mineral spectrum.</p>
+                    <p style="margin:0; font-size:0.75rem; color:rgba(255,255,255,0.4);">38 Tones â€” The full mineral spectrum.</p>
                 </div>
                 
                 <hr style="border:none; border-top:1px solid rgba(255,255,255,0.06); margin: 2rem 0;">
@@ -265,9 +266,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             <div style="padding: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); background:#0a0907;">
                 <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem;">
-                    <strong style="font-size:1.1rem; font-family:'DM Serif Display',serif;">Total</strong>
-                    <strong id="pw-checkout-total" style="font-size:1.1rem;">S$12.00</strong>
+                    <strong style="font-size:1.1rem; font-family:'Fraunces',serif;">Total</strong>
+                    <strong id="pw-checkout-total" style="font-size:1.1rem;">S$19.00</strong>
                 </div>
+                <p style="font-size:0.7rem; color:rgba(201,180,138,0.8); margin:0 0 1rem; line-height:1.5;">Credited in full toward your S$188 site assessment deposit â€” the kit costs you nothing if you proceed.</p>
                 <button id="pw-checkout-btn" style="width:100%; background:#c9b48a; color:#111; border:none; padding:1rem; font-family:'Inter',sans-serif; font-size:0.9rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; border-radius:2px; transition: 0.2s;">
                     Checkout Securely
                 </button>
@@ -286,7 +288,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Logic for Kit Selection
     const kitOptions = document.querySelectorAll('.kit-option');
     const totalEl = document.getElementById('pw-checkout-total');
-    let selectedPrice = 12;
+    let selectedPrice = 19;
 
     kitOptions.forEach(option => {
         option.addEventListener('click', () => {
@@ -385,7 +387,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 
                 <!-- Step 1: Form Input -->
                 <div id="pw-quoter-step-1">
-                    <h2 style="font-family:'DM Serif Display',serif; font-size:1.8rem; margin-top:0; margin-bottom:1.5rem;">Instant AI Quote</h2>
+                    <h2 style="font-family:'Fraunces',serif; font-size:1.8rem; margin-top:0; margin-bottom:1.5rem;">Instant AI Quote</h2>
                     
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
                         <div>
@@ -443,24 +445,24 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
                 <!-- Step 2: Loading AI -->
                 <div id="pw-quoter-step-2" style="display:none; text-align:center; padding: 2rem 0;">
-                    <h3 style="font-family:'DM Serif Display',serif; font-size:1.5rem; margin-bottom:1rem;">KiloClaw Vision AI is analyzing...</h3>
+                    <h3 style="font-family:'Fraunces',serif; font-size:1.5rem; margin-bottom:1rem;">KiloClaw Vision AI is analyzing...</h3>
                     <p style="opacity:0.7; margin-bottom:2rem; font-size:0.9rem;">Extracting dimensions and mapping material requirements.</p>
                     <div style="margin: 0 auto; width: 40px; height: 40px; border: 2px solid #c9b48a; border-top: 2px solid transparent; border-radius: 50%; animation: spin 1s linear infinite;"></div>
                 </div>
 
                 <!-- Step 3: Result & PDF Download -->
                 <div id="pw-quoter-step-3" style="display:none; text-align:center;">
-                    <h3 style="font-family:'DM Serif Display',serif; font-size:1.8rem; margin-bottom:0.5rem; color:#c9b48a;">Analysis Complete</h3>
-                    <p style="opacity:0.8; margin-bottom:2rem; font-size:0.9rem;">Your official Plainwork estimate is ready.</p>
+                    <h3 style="font-family:'Fraunces',serif; font-size:1.8rem; margin-bottom:0.5rem; color:#c9b48a;">Analysis Complete</h3>
+                    <p style="opacity:0.8; margin-bottom:2rem; font-size:0.9rem;">Your official Sons of the Land estimate is ready.</p>
                     
                     <div style="background:#1a1a18; padding:1.5rem; border:1px solid rgba(255,255,255,0.1); margin-bottom:2rem;">
                         <div style="font-size:0.8rem; opacity:0.6; text-transform:uppercase; margin-bottom:0.5rem;">Estimated Investment</div>
-                        <div id="q-final-price" style="font-size:2.5rem; font-family:'DM Serif Display',serif; margin-bottom:0.5rem;">S$0</div>
+                        <div id="q-final-price" style="font-size:2.5rem; font-family:'Fraunces',serif; margin-bottom:0.5rem;">S$0</div>
                         <div style="font-size:0.8rem; color:#c9b48a;">Valid for 7 Days</div>
                     </div>
 
                     <button id="q-download-btn" style="width:100%; background:transparent; border:1px solid #c9b48a; color:#c9b48a; padding:1rem; font-family:'Inter',sans-serif; font-size:1rem; font-weight:500; cursor:pointer; margin-bottom:1rem; transition:0.2s;">
-                        ⬇ Download Official Quote (PDF)
+                        â¬‡ Download Official Quote (PDF)
                     </button>
                     
                     <button onclick="this.innerHTML='Connecting to Secure Server...'; fetch('https://api.sonsoftheland.com/api/create-checkout-session', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kit_type:'deposit',price:188})}).then(res=>res.json()).then(data=>{if(data.checkout_url)window.location.href=data.checkout_url;}).catch(err=>alert('Payment Gateway Error.'));" style="width:100%; background:#c9b48a; color:#111; border:none; padding:1rem; font-family:'Inter',sans-serif; font-size:1rem; font-weight:500; cursor:pointer;">
@@ -475,7 +477,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div style="padding: 60px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #111; background: #fff; width: 800px; max-width:100%;">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 30px; border-bottom: 2px solid #111; padding-bottom: 20px;">
                     <div>
-                        <h1 style="margin: 0; font-size: 28px; letter-spacing: 2px; text-transform: uppercase;">Plain Work</h1>
+                        <h1 style="margin: 0; font-size: 28px; letter-spacing: 2px; text-transform: uppercase;">Sons of the Land</h1>
                         <p style="margin: 5px 0 0 0; color: #666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">A Mineral Surface Studio</p>
                     </div>
                     <div style="text-align: right; font-size: 14px; color: #444;">
@@ -533,7 +535,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <p style="margin: 0 0 5px 0;">3. Exact replication of sample textures is not possible. Mineral finishes are living materials and artisan-applied.</p>
                     <p style="margin: 0;">4. To lock in this rate and schedule a physical site assessment, please remit the S$188 deposit at sonsoftheland.com.</p>
                     <div style="margin-top: 25px; padding-top: 15px; border-top: 1px dashed #ccc; font-size: 10px; color: #888;">
-                        <p style="margin: 0 0 8px 0; font-style: italic; color: #444;">"Every wall we do is an 'Original Copy'—a unique mineral texture replicated from nature, backed by the technical precision of Futureproof Industries."</p>
+                        <p style="margin: 0 0 8px 0; font-style: italic; color: #444;">"Every wall we do is an 'Original Copy'â€”a unique mineral texture replicated from nature, backed by the technical precision of Futureproof Industries."</p>
                         <p style="margin: 0 0 3px 0;"><strong>Managed & Installed by:</strong> Original Copy Pte Ltd (Singapore)</p>
                         <p style="margin: 0;"><strong>Material Origin:</strong> Formulated by Futureproof Industries Sdn Bhd (Malaysia)</p>
                     </div>
@@ -697,7 +699,7 @@ document.addEventListener("DOMContentLoaded", () => {
         
         const opt = {
             margin:       0,
-            filename:     'Plainwork_Estimate.pdf',
+            filename:     'SonsOfTheLand_Estimate.pdf',
             image:        { type: 'jpeg', quality: 0.98 },
             html2canvas:  { scale: 2 },
             jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
