@@ -271,9 +271,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
                 <p style="font-size:0.7rem; color:rgba(201,180,138,0.8); margin:0 0 1rem; line-height:1.5;">Credited in full toward your S$188 site assessment deposit â€” the kit costs you nothing if you proceed.</p>
                 <button id="pw-checkout-btn" style="width:100%; background:#c9b48a; color:#111; border:none; padding:1rem; font-family:'Inter',sans-serif; font-size:0.9rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; border-radius:2px; transition: 0.2s;">
-                    Checkout Securely
+                    Order via WhatsApp &rarr;
                 </button>
-                <p style="text-align:center; font-size:0.7rem; color:rgba(255,255,255,0.3); margin-top:1rem;">Secure checkout &middot; order confirmed personally on WhatsApp</p>
+                <p style="text-align:center; font-size:0.7rem; color:rgba(255,255,255,0.3); margin-top:1rem;">No payment needed now &mdash; confirm your kit on WhatsApp, pay by PayNow or card link</p>
             </div>        </div>
     `;
     
@@ -324,58 +324,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     closeBtn.addEventListener('click', closeCart);
     overlay.addEventListener('click', closeCart);
-    checkoutBtn.addEventListener('click', async () => {
-        checkoutBtn.innerHTML = "Securely connecting...";
-        checkoutBtn.style.opacity = "0.7";
-        checkoutBtn.disabled = true;
+    checkoutBtn.addEventListener('click', () => {
+        let kitName = 'The Vibe Kit';
+        if (selectedPrice == 19) kitName = "The Designer's Deck";
+        if (selectedPrice == 29) kitName = 'The Master Studio';
 
-        let kitType = 'vibe', kitName = 'The Vibe Kit';
-        if (selectedPrice == 19) { kitType = 'designer'; kitName = "The Designer's Deck"; }
-        if (selectedPrice == 29) { kitType = 'master'; kitName = 'The Master Studio'; }
-
-        // WhatsApp order fallback — used whenever the payment server is unreachable
-        const whatsappOrder = () => {
-            const msg = [
-                'Hi Sons of the Land! I would like to order a sample kit:',
-                '',
-                `Kit: ${kitName} (S$${selectedPrice})`,
-                'I understand the kit price is fully credited toward the S$188 site assessment deposit.',
-                '',
-                'My delivery address:'
-            ].join('\n');
-            window.open('https://wa.me/6598004317?text=' + encodeURIComponent(msg), '_blank');
-            checkoutBtn.innerHTML = "Checkout Securely";
-            checkoutBtn.style.opacity = "1";
-            checkoutBtn.disabled = false;
-        };
-
-        try {
-            // Stripe checkout via backend; fall back to WhatsApp if it is down
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 6000);
-            const response = await fetch('https://api.sonsoftheland.com/api/create-checkout-session', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    kit_type: kitType,
-                    price: parseInt(selectedPrice)
-                }),
-                signal: controller.signal
-            });
-            clearTimeout(timer);
-
-            const data = await response.json();
-
-            if (data.checkout_url) {
-                // Redirect user to the official Stripe Hosted Checkout Page
-                window.location.href = data.checkout_url;
-            } else {
-                whatsappOrder();
-            }
-        } catch (error) {
-            console.error("Stripe connection failed, falling back to WhatsApp", error);
-            whatsappOrder();
-        }
+        const msg = [
+            'Hi Sons of the Land! I would like to order a sample kit:',
+            '',
+            `Kit: ${kitName} (S$${selectedPrice})`,
+            'I understand the kit price is fully credited toward the S$188 site assessment deposit.',
+            '',
+            'My delivery address:'
+        ].join('\n');
+        window.open('https://wa.me/6598004317?text=' + encodeURIComponent(msg), '_blank');
     });
 
     // Attach to any button that says "Swatch Box"
