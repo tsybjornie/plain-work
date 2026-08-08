@@ -1,3 +1,7 @@
 {
-  "name": "sonsoftheland"
+  "name": "sonsoftheland",
+  "redirects": [
+    { "source": "/colours.html", "destination": "/", "permanent": true },
+    { "source": "/colours", "destination": "/", "permanent": true }
+  ]
 }
